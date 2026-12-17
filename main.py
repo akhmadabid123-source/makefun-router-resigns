@@ -1,20 +1,25 @@
-"""One-line entry: I Resign at Nine."""
+"""I Resign at Nine — one-line Wi-Fi router entry."""
 
-import os
+from pathlib import Path
 
-ENTRY = (
-    "I don't die at 9 p.m., I resign: five people streaming, one updating a game, and you still call it 'the Wi-Fi being weird.'"
+# Character cap for this bounty; the entry below sits inside it.
+LIMIT = 280
+TEXT = (
+    "I don't die at 9 p.m., I resign: five people streaming, one updating a "
+    "game, and you still call it 'the Wi-Fi being weird.'"
 )
 
 
-def main() -> None:
-    assert 1 <= len(ENTRY) <= 280, len(ENTRY)
-    assert "\n" not in ENTRY, "entry must stay one line"
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(ENTRY + "\n")
-    print(ENTRY)
+def emit() -> None:
+    if not 1 <= len(TEXT) <= LIMIT:
+        raise ValueError(len(TEXT))
+    if "\n" in TEXT:
+        raise ValueError("entry must stay one line")
+    target = Path("/output/entry.txt")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(TEXT + "\n", encoding="utf-8")
+    print(TEXT)
 
 
 if __name__ == "__main__":
-    main()
+    emit()
